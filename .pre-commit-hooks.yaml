@@ -1,0 +1,11 @@
+- id: helm-template-validate
+  name: Helm Template Validation
+  description: >
+    For each changed helm chart, runs `helm dependency update` (if the chart has
+    dependencies) then `helm template` to validate rendering. Supports monorepo
+    structures where charts live at arbitrary depths.
+  entry: hooks/helm-template-validate.sh
+  language: script
+  files: (Chart\.yaml|values\.yaml|values/.*\.yaml|templates/.*\.yaml|templates/.*\.tpl)$
+  pass_filenames: true
+  require_serial: true
